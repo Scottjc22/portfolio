@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scott Christensen | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f0f2f5;
+      color: #1c1e21;
+      font-weight: 500;
+      min-height: 100vh;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      background: #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .topbar-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1877f2;
+    }
+    .topbar-nav {
+      display: flex;
+      gap: 4px;
+    }
+    .nav-btn {
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: none;
+      background: none;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #65676b;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .nav-btn:hover { background: #f0f2f5; color: #1c1e21; }
+    .nav-btn.active { background: #e7f3ff; color: #1877f2; }
+
+    /* ── Profile banner ── */
+    .profile-banner {
+      background: linear-gradient(180deg, #1877f2 0%, #4299e1 100%);
+      height: 90px;
+      position: relative;
+    }
+    .profile-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 16px;
+      position: relative;
+    }
+    .profile-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.12);
+      padding: 16px 24px;
+      margin-top: -24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .profile-info { flex: 1; min-width: 200px; }
+    .profile-info h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #1c1e21;
+      line-height: 1.2;
+    }
+    .profile-info .role {
+      font-size: .92rem;
+      color: #65676b;
+      margin-top: 4px;
+    }
+    .profile-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .profile-contacts a,
+    .profile-contacts span {
+      font-size: .83rem;
+      color: #65676b;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .profile-contacts a:hover { color: #1877f2; text-decoration: underline; }
+
+    /* ── Main layout ── */
+    .main {
+      max-width: 900px;
+      margin: 12px auto;
+      padding: 0 16px 60px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── Bubble card ── */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.1);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: .88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #65676b;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f0f2f5;
+    }
+
+    /* ── Timeline ── */
+    .timeline {
+      position: relative;
+      padding-left: 36px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: #d8dadf;
+      border-radius: 2px;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-dot {
+      position: absolute;
+      left: -29px;
+      top: 18px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #1877f2;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px #1877f2;
+      z-index: 1;
+    }
+    .tl-dot.current {
+      background: #fff;
+      border-color: #1877f2;
+      box-shadow: 0 0 0 2px #1877f2, 0 0 0 5px #e7f3ff;
+    }
+
+    /* ── Job card (inside timeline) ── */
+    .job-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.09);
+      padding: 18px 20px;
+      transition: box-shadow .2s;
+    }
+    .job-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.13); }
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .job-title { font-size: 1.1rem; font-weight: 600; color: #1c1e21; }
+    .job-badge {
+      font-size: .85rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: #e7f3ff;
+      color: #1877f2;
+      white-space: nowrap;
+    }
+    .job-company {
+      font-size: .95rem;
+      color: #1877f2;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .job-bullets {
+      margin-top: 10px;
+      padding-left: 18px;
+    }
+    .job-bullets li {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 5px;
+      line-height: 1.6;
+    }
+
+    /* ── Projects ── */
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 580px) { .project-grid { grid-template-columns: 1fr; } }
+    .project-bubble {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.1);
+      padding: 20px 22px;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .project-bubble:hover {
+      box-shadow: 0 6px 20px rgba(0,0,0,.13);
+      transform: translateY(-2px);
+    }
+    .project-icon {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+    .project-name { font-size: 1.1rem; font-weight: 700; color: #1c1e21; }
+    .project-sub { font-size: .9rem; color: #65676b; margin-top: 2px; margin-bottom: 10px; }
+    .project-bullets {
+      padding-left: 16px;
+    }
+    .project-bullets li {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 4px;
+      line-height: 1.55;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .tag {
+      font-size: .75rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: #e7f3ff;
+      color: #1877f2;
+      font-weight: 500;
+    }
+
+    /* ── About sidebar layout ── */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 640px) { .about-layout { grid-template-columns: 1fr; } }
+    .about-sidebar { display: flex; flex-direction: column; gap: 16px; }
+    .about-main { display: flex; flex-direction: column; gap: 16px; }
+
+    .about-photo-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.1);
+      overflow: hidden;
+    }
+    .about-photo-card img { width: 100%; display: block; }
+
+    .about-bio-text {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #333;
+      line-height: 1.75;
+    }
+    .about-bio-text + .about-bio-text { margin-top: 10px; }
+
+    /* Skills */
+    .skill-block + .skill-block { margin-top: 14px; }
+    .skill-label {
+      font-size: .82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: #65676b;
+      margin-bottom: 7px;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-tag {
+      font-size: .9rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: #f0f2f5;
+      color: #1c1e21;
+      font-weight: 600;
+    }
+
+    /* Education */
+    .edu + .edu {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #f0f2f5;
+    }
+    .edu-name { font-size: 1.02rem; font-weight: 700; color: #1c1e21; }
+    .edu-school { font-size: .92rem; color: #1877f2; font-weight: 600; margin-top: 2px; }
+    .edu-meta { font-size: .87rem; color: #555; font-weight: 500; margin-top: 2px; }
+
+    /* Contact items */
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .97rem;
+      font-weight: 500;
+      color: #333;
+      padding: 6px 0;
+    }
+    .contact-item + .contact-item { border-top: 1px solid #f0f2f5; }
+    .contact-item a { color: #1877f2; text-decoration: none; }
+    .contact-item a:hover { text-decoration: underline; }
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #e7f3ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #1877f2;
+    }
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes popIn {
+      0%   { opacity: 0; transform: scale(0.8); }
+      70%  { transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes pulse-ring {
+      0%   { box-shadow: 0 0 0 2px #1877f2, 0 0 0 5px rgba(24,119,242,.3); }
+      50%  { box-shadow: 0 0 0 2px #1877f2, 0 0 0 9px rgba(24,119,242,.1); }
+      100% { box-shadow: 0 0 0 2px #1877f2, 0 0 0 5px rgba(24,119,242,.3); }
+    }
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .tl-dot.current {
+      animation: pulse-ring 2.2s ease-in-out infinite;
+    }
+
+    /* Elements start hidden, JS reveals them */
+    .anim-ready {
+      opacity: 0;
+    }
+    .anim-fadeup  { animation: fadeUp .55s cubic-bezier(.22,.68,0,1.2) forwards; }
+    .anim-fadein  { animation: fadeIn .45s ease forwards; }
+    .anim-left    { animation: slideInLeft .45s ease forwards; }
+    .anim-pop     { animation: popIn .4s cubic-bezier(.22,.68,0,1.2) forwards; }
+
+    /* Tab fade transition */
+    .tab-panel.tab-entering {
+      animation: fadeUp .35s cubic-bezier(.22,.68,0,1.2) forwards;
+    }
+
+    /* Animated banner gradient */
+    .profile-banner {
+      background: linear-gradient(135deg, #1877f2, #4299e1, #1a56db, #3b82f6);
+      background-size: 300% 300%;
+      animation: gradientShift 6s ease infinite;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Top bar ── -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-name">Scott Christensen</span>
+    <div class="topbar-nav">
+      <button class="nav-btn active" onclick="switchTab('experience', this)">Work Experience</button>
+      <button class="nav-btn" onclick="switchTab('projects', this)">Projects</button>
+      <button class="nav-btn" onclick="switchTab('about', this)">About Me</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Profile banner + card ── -->
+<div class="profile-banner"></div>
+<div class="profile-section">
+  <div class="profile-card">
+    <div class="profile-info">
+      <h1>Scott Christensen</h1>
+      <div class="role">IT Professional &nbsp;·&nbsp; Cybersecurity Student at WGU</div>
+      <div class="profile-contacts">
+        <a href="mailto:scottchristensen36@gmail.com">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+          scottchristensen36@gmail.com
+        </a>
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (971) 979-2164
+        </span>
+        <a href="https://www.linkedin.com/in/scott-christensen-723139200/" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7H10V9h4v1.77A6 6 0 0 1 16 8zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Main content ── -->
+<main class="main">
+
+  <!-- WORK EXPERIENCE -->
+  <section id="experience" class="tab-panel active">
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot current"></div>
+        <div class="job-card">
+          <div class="job-top">
+            <div>
+              <div class="job-title">Tier 2 IT Technician</div>
+              <div class="job-company">Brad Hall Companies</div>
+            </div>
+            <span class="job-badge">Present</span>
+          </div>
+          <ul class="job-bullets">
+            <li>Assisted in managing 1,000+ user devices across 16 different companies</li>
+            <li>Handled escalation queue from Tier 1 helpdesk via NinjaOne, troubleshooting advanced technical issues</li>
+            <li>Resolved security incidents reported by MDR partner using Arctic Wolf and Windows Defender</li>
+            <li>Troubleshot network issues and assisted Network Engineer</li>
+            <li>Administered Microsoft 365, Entra, SharePoint, and Defender</li>
+            <li>Enforced and abided by HIPAA policies to ensure compliance across all managed systems and user data</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="job-card">
+          <div class="job-top">
+            <div>
+              <div class="job-title">IT Help Desk Specialist</div>
+              <div class="job-company">Squeeze Media</div>
+            </div>
+            <span class="job-badge">1 Year</span>
+          </div>
+          <ul class="job-bullets">
+            <li>Administered and configured Fortinet firewall systems across 3 site locations</li>
+            <li>Monitored and analyzed security events across 500+ devices using a SIEM platform</li>
+            <li>Developed and ran company-wide phishing campaigns and security awareness training</li>
+            <li>Managed Okta for SSO, user provisioning, and role-based access control</li>
+            <li>Administered Active Directory including GPO configuration, system security, and PowerShell scripting</li>
+            <li>Enforced SOC-2 policies and assisted with SOC-2 audits</li>
+            <li>Managed Microsoft 365 accounts</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="job-card">
+          <div class="job-top">
+            <div>
+              <div class="job-title">Junior IT Help Desk</div>
+              <div class="job-company">Squeeze Media</div>
+            </div>
+            <span class="job-badge">1 Year</span>
+          </div>
+          <ul class="job-bullets">
+            <li>Managed 109 user workstations for assigned site location</li>
+            <li>Administered G-Suite, Five9, Microsoft 365, and Okta accounts</li>
+            <li>Assisted Network Admin with Fortinet Firewall and network issues</li>
+            <li>Managed Windows Active Directory for user provisioning, computer management, and access auditing</li>
+            <li>Supported Five9 Admin with list uploads and dialer system configurations</li>
+            <li>Handled employee onboarding and offboarding account management</li>
+            <li>Resolved technical issues via GoToResolve and Freshdesk ticketing systems</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="job-card">
+          <div class="job-top">
+            <div>
+              <div class="job-title">Sales Support</div>
+              <div class="job-company">Squeeze Media</div>
+            </div>
+          </div>
+          <ul class="job-bullets">
+            <li>Made outbound calls with qualifying questions to assist customers</li>
+            <li>Increased sales production for multiple companies by 30%</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="tab-panel">
+    <div class="project-grid">
+
+      <div class="project-bubble">
+        <div class="project-icon">🏠</div>
+        <div class="project-name">Home Lab</div>
+        <div class="project-sub">Network Security &amp; Infrastructure</div>
+        <ul class="project-bullets">
+          <li>Configured pfSense Firewall with VLAN segmentation</li>
+          <li>Hosted N8N automation server using Docker</li>
+          <li>Hosted OpenClaw and built a personal AI agent</li>
+          <li>Deploying a personal VPN for secure remote access and future NAS connectivity</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">pfSense</span>
+          <span class="tag">Docker</span>
+          <span class="tag">VLAN</span>
+          <span class="tag">VPN</span>
+          <span class="tag">N8N</span>
+        </div>
+      </div>
+
+      <div class="project-bubble">
+        <div class="project-icon">🎯</div>
+        <div class="project-name">TryHackMe</div>
+        <div class="project-sub">Red &amp; Blue Team Training</div>
+        <ul class="project-bullets">
+          <li>Completing hands-on Red Team and Blue Team project rooms</li>
+          <li>Simulated Blue Team SOC Triage using Splunk SIEM</li>
+          <li>Building practical skills in offensive and defensive security techniques</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Splunk</span>
+          <span class="tag">SIEM</span>
+          <span class="tag">SOC Triage</span>
+          <span class="tag">Red Team</span>
+          <span class="tag">Blue Team</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT ME -->
+  <section id="about" class="tab-panel">
+    <div class="about-layout">
+
+      <!-- Sidebar -->
+      <div class="about-sidebar">
+        <div class="about-photo-card">
+          <img src="IMG_5473.jpeg" alt="Scott Christensen" />
+        </div>
+
+        <div class="card">
+          <div class="card-title">Contact</div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+            </div>
+            <a href="mailto:scottchristensen36@gmail.com">scottchristensen36@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            (971) 979-2164
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7H10V9h4v1.77A6 6 0 0 1 16 8zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <a href="https://www.linkedin.com/in/scott-christensen-723139200/" target="_blank" rel="noopener">LinkedIn Profile</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Education</div>
+          <div class="edu">
+            <div class="edu-name">B.S. in Cybersecurity</div>
+            <div class="edu-school">Western Governors University</div>
+            <div class="edu-meta">Sep 2024 – Present · Rexburg, ID</div>
+          </div>
+          <div class="edu">
+            <div class="edu-name">High School Diploma — Adv. Honors</div>
+            <div class="edu-school">Sherwood High School</div>
+            <div class="edu-meta">June 2022 · Sherwood, OR</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main column -->
+      <div class="about-main">
+        <div class="card">
+          <div class="card-title">About Me</div>
+          <p class="about-bio-text">
+            I'm an IT professional with hands-on experience across helpdesk support, network administration,
+            security operations, and endpoint management. I'm currently working as a Tier 2 IT Technician
+            while pursuing a Bachelor of Science in Cybersecurity at Western Governors University.
+          </p>
+          <p class="about-bio-text" style="margin-top:10px;">
+            I enjoy building and experimenting in my personal home lab to stay sharp on the latest tools and
+            techniques. I'm passionate about growing into a security-focused role and take pride in clear
+            communication, efficient problem-solving, and delivering reliable support.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Skills</div>
+          <div class="skill-block">
+            <div class="skill-label">Security Tools</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Arctic Wolf</span>
+              <span class="skill-tag">Adlumin</span>
+              <span class="skill-tag">CrowdStrike</span>
+              <span class="skill-tag">Windows Defender</span>
+              <span class="skill-tag">KnowBe4</span>
+              <span class="skill-tag">Splunk</span>
+            </div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Networking</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Fortinet / FortiGate</span>
+              <span class="skill-tag">Cisco Meraki</span>
+              <span class="skill-tag">pfSense</span>
+              <span class="skill-tag">VLAN</span>
+              <span class="skill-tag">VPN</span>
+            </div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Identity &amp; Access</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Active Directory</span>
+              <span class="skill-tag">Okta</span>
+              <span class="skill-tag">Microsoft Entra</span>
+              <span class="skill-tag">GPO</span>
+              <span class="skill-tag">RBAC</span>
+            </div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Platforms &amp; Tools</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Microsoft 365</span>
+              <span class="skill-tag">G-Suite</span>
+              <span class="skill-tag">NinjaOne</span>
+              <span class="skill-tag">SharePoint</span>
+              <span class="skill-tag">Five9</span>
+              <span class="skill-tag">Docker</span>
+            </div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-label">Languages</div>
+            <div class="skill-tags">
+              <span class="skill-tag">PowerShell</span>
+              <span class="skill-tag">HTML</span>
+              <span class="skill-tag">CSS</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">Python</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // ── Tab switching with fade-up transition ──
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active', 'tab-entering'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    const panel = document.getElementById(id);
+    panel.classList.add('active', 'tab-entering');
+    btn.classList.add('active');
+    // Animate newly visible cards inside the panel
+    animatePanel(panel);
+  }
+
+  // ── Staggered animation for elements inside a panel ──
+  function animatePanel(panel) {
+    const items = panel.querySelectorAll('.tl-item, .job-card, .project-bubble, .card, .skill-tag');
+    items.forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.animation = 'none';
+      el.getBoundingClientRect(); // force reflow
+      el.style.animation = '';
+      el.style.animationDelay = `${i * 60}ms`;
+      el.classList.remove('anim-fadeup');
+      void el.offsetWidth;
+      el.classList.add('anim-ready', 'anim-fadeup');
+    });
+  }
+
+  // ── Scroll-triggered reveal (IntersectionObserver) ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('anim-fadeup');
+        entry.target.style.opacity = '';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  // ── Typing effect on the header name ──
+  function typeWriter(el, text, speed = 55) {
+    el.textContent = '';
+    let i = 0;
+    const tick = () => {
+      if (i < text.length) {
+        el.textContent += text[i++];
+        setTimeout(tick, speed);
+      }
+    };
+    tick();
+  }
+
+  // ── Profile card slide-in ──
+  function animateHeader() {
+    const card = document.querySelector('.profile-card');
+    if (card) {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(16px)';
+      card.style.transition = 'opacity .5s ease, transform .5s cubic-bezier(.22,.68,0,1.2)';
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        });
+      });
+    }
+    const nameEl = document.querySelector('.profile-info h1');
+    if (nameEl) {
+      const fullName = nameEl.textContent;
+      setTimeout(() => typeWriter(nameEl, fullName, 50), 300);
+    }
+    const role = document.querySelector('.profile-info .role');
+    if (role) {
+      role.style.opacity = '0';
+      role.style.transition = 'opacity .6s ease';
+      setTimeout(() => role.style.opacity = '1', 900);
+    }
+    const contacts = document.querySelectorAll('.profile-contacts > *');
+    contacts.forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transition = `opacity .4s ease ${900 + i * 120}ms`;
+      setTimeout(() => el.style.opacity = '1', 900 + i * 120);
+    });
+  }
+
+  // ── Init on load ──
+  document.addEventListener('DOMContentLoaded', () => {
+    animateHeader();
+
+    // Observe timeline items and cards in the active panel
+    const activePanel = document.querySelector('.tab-panel.active');
+    if (activePanel) {
+      const items = activePanel.querySelectorAll('.tl-item, .project-bubble, .card');
+      items.forEach((el, i) => {
+        el.style.opacity = '0';
+        el.style.animationDelay = `${200 + i * 80}ms`;
+        el.classList.add('anim-ready', 'anim-fadeup');
+        observer.observe(el);
+      });
+    }
+
+    // Nav underline slide indicator
+    const btns = document.querySelectorAll('.nav-btn');
+    btns.forEach(btn => {
+      btn.addEventListener('mouseenter', () => {
+        if (!btn.classList.contains('active')) btn.style.transform = 'translateY(-1px)';
+      });
+      btn.addEventListener('mouseleave', () => btn.style.transform = '');
+    });
+  });
+</script>
+
+</body>
+</html>
